@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Track product quantities and expiry dates, and quickly find items that need attention.">
+    <meta name="theme-color" content="#b36f89">
+    <link rel="manifest" href="manifest.json">
+    <title>Monitoring</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="supabase-config.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+    <script src="app.js" defer></script>
+</head>
+<body>
+    <main class="app">
+        <header class="header">
+            <p class="eyebrow">INVENTORY</p>
+            <h1>Monitoring</h1>
+            <p>Track product expiry dates with 50 demo items and real product photos, ready on first launch.</p>
+            <div class="header-actions">
+                <button id="install-button" type="button" aria-describedby="install-help">Install app</button>
+                <p id="install-help" class="install-help">Install this app on your device for quicker access.</p>
+            </div>
+        </header>
+
+        <p id="app-message" class="app-message" role="status" aria-live="polite" hidden></p>
+        <p id="demo-notice" class="demo-notice" role="status" aria-live="polite">Loading 50 real product photos from the product catalog…</p>
+
+        <section class="summary">
+            <article class="summary-card">
+                <h2>Total products</h2>
+                <p id="total-count">0</p>
+            </article>
+
+            <article class="summary-card">
+                <h2>Expired</h2>
+                <p id="expired-count">0</p>
+            </article>
+
+            <article class="summary-card">
+                <h2>Expiring soon</h2>
+                <p id="soon-count">0</p>
+            </article>
+        </section>
+
+        <section class="panel">
+            <h2>Add a product</h2>
+
+            <form id="product-form">
+                <label>
+                    Product name
+                    <input id="product-name" type="text" list="ph-product-list" maxlength="80" required placeholder="Type a product name">
+                    <datalist id="ph-product-list">
+                        <option value="Lucky Me! Pancit Canton"><option value="Lucky Me! Instant Mami"><option value="Payless Pancit Canton"><option value="555 Sardines"><option value="Ligo Sardines"><option value="Mega Sardines"><option value="Century Tuna"><option value="Argentina Corned Beef"><option value="Purefoods Luncheon Meat"><option value="CDO Karne Norte"><option value="Argentina Meat Loaf"><option value="Young's Town Sardines"><option value="San Marino Corned Tuna"><option value="Maling Luncheon Meat"><option value="555 Tuna"><option value="Datu Puti Soy Sauce"><option value="Silver Swan Soy Sauce"><option value="Datu Puti Vinegar"><option value="UFC Banana Catsup"><option value="Jufran Banana Catsup"><option value="Mang Tomas Sarsa"><option value="Mama Sita's Sinigang Mix"><option value="Knorr Sinigang Mix"><option value="Knorr Chicken Cubes"><option value="Magic Sarap"><option value="Bear Brand Powdered Milk"><option value="Milo Powdered Drink"><option value="Alaska Evaporated Milk"><option value="Alaska Condensed Milk"><option value="Nescafe Coffee"><option value="Kopiko 3-in-1 Coffee"><option value="Great Taste 3-in-1"><option value="Tang Orange Drink"><option value="Nestea Iced Tea"><option value="Oishi Prawn Crackers"><option value="Piattos Chips"><option value="Chippy Corn Chips"><option value="Nova Multigrain Snacks"><option value="Jack 'n Jill Cream-O"><option value="Fita Crackers"><option value="SkyFlakes Crackers"><option value="Rebisco Crackers"><option value="Fudgee Barr"><option value="Choc Nut"><option value="Zesto Juice Drink"><option value="C2 Green Tea"><option value="Great Taste White"><option value="Pancit Canton Kalamansi"><option value="Safeguard Soap"><option value="Joy Dishwashing Liquid">
+                    </datalist>
+                </label>
+
+                <label>
+                    Category
+                    <input id="product-category" type="text" required>
+                </label>
+
+                <label>
+                    Quantity
+                    <input id="product-quantity" type="number" min="0" required>
+                </label>
+
+                <label>
+                    Expiry date
+                    <input id="product-expiry" type="date" required>
+                </label>
+
+                <label class="photo-field">
+                    Product photo
+                    <input id="product-image" type="file" accept="image/*" capture="environment">
+                    <small>Search for a matching photo, or take/select your own. Add as many products as you need.</small>
+                </label>
+                <button id="lookup-photo" class="photo-lookup" type="button">Find product by name and photo</button>
+                <p id="photo-message" class="photo-message" role="status" aria-live="polite" hidden></p>
+                <img id="photo-preview" class="photo-preview" alt="Product photo preview" hidden>
+
+                <button type="submit">Add product</button>
+            </form>
+        </section>
+
+        <section class="panel">
+            <h2>Products</h2>
+
+            <div class="product-controls">
+                <input
+                    id="search-input"
+                    type="search"
+                    placeholder="Search products..."
+                    aria-label="Search products"
+                >
+
+                <select id="status-filter" aria-label="Filter by status">
+                    <option value="all">All statuses</option>
+                    <option value="expired">Expired</option>
+                    <option value="soon">Expiring soon</option>
+                    <option value="fresh">Fresh</option>
+                </select>
+            </div>
+
+            <div id="product-list"></div>
+        </section>
+    </main>
+</body>
+</html>
+
+
